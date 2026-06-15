@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PyAcademy - Learn Python for Kids</title>
+  <meta name="description" content="A SoloLearn-style interactive learning platform to teach children Python coding basics with bite-sized lessons, quizzes, and code completion tasks.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="app-container">
+    
+    <!-- Navigation Header -->
+    <header class="app-header">
+      <div class="brand" id="logo-trigger">
+        <svg class="brand-logo" viewBox="0 0 100 100" width="36" height="36">
+          <path d="M50 5C25.1 5 5 25.1 5 50s20.1 45 45 45 45-20.1 45-45S74.9 5 50 5zm-5 65c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5zm5-18c-2.2 0-4-1.8-4-4V32c0-2.2 1.8-4 4-4s4 1.8 4 4v16c0 2.2-1.8 4-4 4z" fill="url(#brandGrad)"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f2fe" />
+              <stop offset="100%" stop-color="#4facfe" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>PyAcademy</h1>
+      </div>
+
+      <nav class="main-nav">
+        <button id="nav-learn-btn" class="nav-tab active">
+          <span class="nav-icon">📚</span> Learn
+        </button>
+        <button id="nav-sandbox-btn" class="nav-tab">
+          <span class="nav-icon">🧪</span> Sandbox
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="xp-display">
+          <span class="xp-star">⭐</span>
+          <span id="total-xp">0 XP</span>
+        </div>
+        <button id="sound-toggle-btn" class="header-icon-btn" title="Toggle Sound">
+          <svg id="sound-on-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg id="sound-off-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEWS CONTAINER -->
+    <div class="view-wrapper">
+
+      <!-- 1. DASHBOARD VIEW (HOME) -->
+      <section id="dashboard-view" class="view-section active">
+        <div class="welcome-banner">
+          <h2>Welcome back, future coder! 🚀</h2>
+          <p>Choose your coding path and start earning XP points. Small lessons, big achievements!</p>
+        </div>
+
+        <div class="modules-grid" id="modules-list">
+          <!-- Dynamic Module Cards loaded by app.js -->
+        </div>
+      </section>
+
+      <!-- 2. LESSON VIEW -->
+      <section id="lesson-view" class="view-section hidden">
+        <div class="lesson-header">
+          <button id="lesson-close-btn" class="btn-back">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Exit Lesson</span>
+          </button>
+          
+          <div class="progress-bar-container">
+            <div id="lesson-progress" class="progress-fill" style="width: 0%"></div>
+          </div>
+          
+          <div class="step-counter" id="step-counter">Step 1/5</div>
+        </div>
+
+        <!-- The Sliding Lesson Card Container -->
+        <div class="lesson-card-wrapper">
+          <div id="lesson-card" class="lesson-card glassmorphic">
+            <!-- Dynamically populated by active step contents -->
+          </div>
+        </div>
+
+        <!-- Bottom Feedback Panel -->
+        <div class="feedback-panel" id="feedback-panel">
+          <div class="feedback-info hidden" id="feedback-success-info">
+            <span class="feedback-icon">🎉</span>
+            <div>
+              <h3>Fantastic Job!</h3>
+              <p>Correct answer. Keep going!</p>
+            </div>
+          </div>
+          <div class="feedback-info hidden" id="feedback-error-info">
+            <span class="feedback-icon">💡</span>
+            <div>
+              <h3>Not quite right</h3>
+              <p id="feedback-hint-text">Check the instructions and try again.</p>
+            </div>
+          </div>
+          
+          <div class="feedback-actions">
+            <button id="check-btn" class="action-btn btn-primary">Check Answer</button>
+            <button id="continue-btn" class="action-btn btn-primary hidden">Continue ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SANDBOX VIEW -->
+      <section id="sandbox-view" class="view-section hidden">
+        <div class="sandbox-grid">
+          
+          <!-- Code Reference Sidebar -->
+          <aside class="panel reference-panel">
+            <div class="panel-header">
+              <h3>🐍 Quick Reference</h3>
+            </div>
+            <div class="ref-list scrollable">
+              <div class="ref-item">
+                <h4>Print Output</h4>
+                <code>print("Hello!")</code>
+                <p>Displays text or numbers on the screen.</p>
+              </div>
+              <div class="ref-item">
+                <h4>Variables</h4>
+                <code>name = "Alice"</code>
+                <code>age = 10</code>
+                <p>Containers that store different kinds of data.</p>
+              </div>
+              <div class="ref-item">
+                <h4>Conditionals (If-Else)</h4>
+                <pre><code>if age > 8:
+    print("Older")
+else:
+    print("Younger")</code></pre>
+                <p>Runs code blocks only if condition is true.</p>
+              </div>
+              <div class="ref-item">
+                <h4>Loops (For Loop)</h4>
+                <pre><code>for i in range(3):
+    print("Hi!")</code></pre>
+                <p>Runs code multiple times.</p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Code Sandbox Editor and Console -->
+          <div class="sandbox-main">
+            <div class="panel editor-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <span class="panel-icon">💻</span>
+                  <h2>Python Playground</h2>
+                </div>
+                <div class="editor-badge">Sandbox Mode</div>
+              </div>
+
+              <!-- Sandbox Code Input -->
+              <div class="editor-container">
+                <div class="line-numbers" id="sandbox-line-numbers">
+                  <span>1</span>
+                </div>
+                <div class="editor-input-wrapper">
+                  <textarea id="sandbox-textarea" spellcheck="false" autocomplete="off" placeholder="# Write any Python code here...
+name = 'Kid Coder'
+print('Hello, ' + name)
+print('Let\'s learn Python!')"></textarea>
+                </div>
+              </div>
+
+              <div class="editor-actions">
+                <button id="sandbox-clear-btn" class="action-btn btn-secondary">
+                  🔄 Clear Code
+                </button>
+                <button id="sandbox-run-btn" class="action-btn btn-primary">
+                  🚀 Run Code
+                </button>
+              </div>
+            </div>
+
+            <!-- Terminal Output Console -->
+            <div class="panel console-panel">
+              <div class="panel-header">
+                <span>Console Output</span>
+                <button id="sandbox-clear-console-btn" class="console-clear-btn">Clear Output</button>
+              </div>
+              <div class="console-output" id="sandbox-console">
+                <div class="console-line system-msg">Console Ready. Type Python code above and run it!</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+    
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>PyAcademy &copy; 2026. Made with Google DeepMind's Antigravity.</p>
+    </footer>
+
+  </div>
+
+  <!-- CONGRATULATIONS CONFETTI VIEW -->
+  <div id="congrats-modal" class="modal-overlay hidden">
+    <div class="modal-content glassmorphic victory-content animate-zoom">
+      <div class="victory-crown">🏆</div>
+      <h2 class="victory-title">Module Completed!</h2>
+      <p class="victory-subtitle" id="congrats-module-name">Hello, Python!</p>
+      
+      <div class="victory-stars">
+        <div class="star filled">★</div>
+        <div class="star filled">★</div>
+        <div class="star filled">★</div>
+      </div>
+
+      <div class="victory-stats">
+        <div class="v-stat">
+          <span class="v-stat-num" id="xp-earned-num">+50</span>
+          <span class="v-stat-lbl">XP Earned</span>
+        </div>
+        <div class="v-stat">
+          <span class="v-stat-num">100%</span>
+          <span class="v-stat-lbl">Accuracy</span>
+        </div>
+      </div>
+
+      <div class="victory-actions">
+        <button id="congrats-done-btn" class="action-btn btn-primary full-width">
+          Back to Path ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
