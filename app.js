@@ -7,26 +7,35 @@ const MODULES = [
     title: "Hello, Python!",
     tag: "Module 1",
     icon: "🐍",
-    description: "Learn how to output text and understand basic Python code syntax.",
-    xpValue: 40,
+    description: "Start coding with print(), messages, comments, and your first mini project.",
+    xpValue: 60,
+    badge: "Print Master",
     steps: [
       {
         type: "theory",
-        title: "What is Python?",
-        body: "Python is a very popular coding language. It is designed to look like simple English, which makes it perfect to learn! The most common starting command is <code>print()</code>, which displays messages on the screen.",
-        code: "# The print command outputs messages\nprint(\"Hello, World!\")\nprint(\"Welcome to Python!\")"
+        title: "What is Coding?",
+        body: "Coding means giving instructions to a computer. A computer is very fast, but it needs clear instructions. Python lets us write those instructions in a simple way.",
+        code: "# This is a tiny Python instruction\nprint(\"Hello, coder!\")"
+      },
+      {
+        type: "theory",
+        title: "Meet print()",
+        body: "The <code>print()</code> command shows words or numbers on the screen. It is usually the first Python command students learn.",
+        code: "print(\"Hello, World!\")\nprint(\"Welcome to Python!\")"
       },
       {
         type: "quiz",
         title: "Checking print()",
-        question: "Which of these is the correct way to output 'Learn Python' on the screen?",
-        options: [
-          "show(\"Learn Python\")",
-          "print(\"Learn Python\")",
-          "output(\"Learn Python\")"
-        ],
+        question: "Which of these correctly outputs 'Learn Python' on the screen?",
+        options: ["show(\"Learn Python\")", "print(\"Learn Python\")", "output(\"Learn Python\")"],
         answerIndex: 1,
-        hint: "Python uses the built-in function named 'print' to show text."
+        hint: "Python uses the built-in function named print()."
+      },
+      {
+        type: "theory",
+        title: "Text Needs Quotes",
+        body: "When we want Python to display words, we put the words inside quotation marks. The quoted words are called a string.",
+        code: "print(\"My name is David\")\nprint(\"Python is fun\")"
       },
       {
         type: "blank",
@@ -34,7 +43,13 @@ const MODULES = [
         question: "Fill in the missing command to display 'Python is fun!'.",
         codeTemplate: "[blank](\"Python is fun!\")",
         answer: "print",
-        hint: "The command starts with a 'p' and is followed by parentheses."
+        hint: "The command starts with a p and uses parentheses."
+      },
+      {
+        type: "theory",
+        title: "Printing More Than One Line",
+        body: "Every <code>print()</code> command can create a new line. This helps us build small messages and simple screens.",
+        code: "print(\"I love coding\")\nprint(\"Python makes me creative\")\nprint(\"I can build projects\")"
       },
       {
         type: "code",
@@ -43,51 +58,128 @@ const MODULES = [
         starterCode: "# Print 'I am coding!' below\n",
         expectedOutput: ["I am coding!"],
         hint: "Write: print(\"I am coding!\")"
+      },
+      {
+        type: "theory",
+        title: "Comments Are Notes",
+        body: "A comment is a note for humans. Python ignores comments when it runs your code. Comments start with <code>#</code>.",
+        code: "# This line is a note\nprint(\"The computer runs this line\")"
+      },
+      {
+        type: "project",
+        title: "Mini Project: My Introduction Card",
+        question: "Create a simple introduction card. Print your name, age, favorite thing, and one sentence that says you are learning Python.",
+        starterCode: "# My Introduction Card\n# Print 4 lines about yourself\n",
+        expectedOutputCount: 4,
+        requiredWords: ["Python"],
+        hint: "Use four print() commands. Example: print(\"My name is David\")"
+      },
+      {
+        type: "review",
+        title: "Module 1 Review Challenge"
       }
     ]
   },
   {
     id: 2,
-    title: "Super Variables",
+    title: "Variables, Input & Math",
     tag: "Module 2",
     icon: "📦",
-    description: "Learn how to store numbers, words, and secrets inside variable boxes.",
-    xpValue: 50,
+    description: "Store text and numbers, change values, collect input, and do simple Python math.",
+    xpValue: 75,
+    badge: "Variable Hero",
     steps: [
       {
         type: "theory",
         title: "What is a Variable?",
-        body: "Variables are like magical storage boxes! You can write a label on the box and put data inside it. For example, <code>toy = 'Robot'</code>. Whenever you print <code>toy</code>, Python looks inside the box and shows 'Robot'!",
-        code: "# Create a variable named toy and set it to \"Robot\"\ntoy = \"Robot\"\nprint(toy)\n\n# Storing a number\npoints = 100\nprint(points)"
+        body: "Variables are like labelled storage boxes. You give the box a name and put data inside it. Later, Python can look inside the box and use the value.",
+        code: "toy = \"Robot\"\nprint(toy)\n\npoints = 100\nprint(points)"
       },
       {
         type: "quiz",
         title: "Storing Numbers",
-        question: "How do you store the number 42 inside a variable named 'magic_number'?",
-        options: [
-          "magic_number = 42",
-          "42 = magic_number",
-          "magic_number == 42"
-        ],
+        question: "How do you store the number 42 inside a variable named magic_number?",
+        options: ["magic_number = 42", "42 = magic_number", "magic_number == 42"],
         answerIndex: 0,
-        hint: "In Python, we use a single equals sign (=) to assign a value to a variable box."
+        hint: "In Python, we use a single equals sign (=) to put a value in a variable."
+      },
+      {
+        type: "theory",
+        title: "Text Variables",
+        body: "A variable can store text. Text values are strings, so we put them inside quotation marks.",
+        code: "name = \"Esther\"\npet = \"Dog\"\nprint(name)\nprint(pet)"
       },
       {
         type: "blank",
         title: "Fill in the Variable",
-        question: "Fill in the blank to print the value of the 'score' variable.",
+        question: "Fill in the blank to print the value of the score variable.",
         codeTemplate: "score = 500\nprint([blank])",
         answer: "score",
-        hint: "Pass the variable name itself inside print() without using quotation marks."
+        hint: "Use the variable name without quotation marks."
+      },
+      {
+        type: "theory",
+        title: "Number Variables",
+        body: "Variables can also store numbers. Numbers do not need quotation marks. Python can use number variables in calculations.",
+        code: "age = 10\ncoins = 25\nprint(age)\nprint(coins)"
       },
       {
         type: "code",
         title: "Create a Variable",
-        question: "Create a variable named 'age' and set its value to 10. Then print the variable.",
-        starterCode: "# 1. Create a variable age and set it to 10\n# 2. print it below\n",
+        question: "Create a variable named age and set its value to 10. Then print the variable.",
+        starterCode: "# 1. Create a variable age and set it to 10\n# 2. Print it below\n",
         expectedVars: { age: 10 },
         expectedOutput: ["10"],
         hint: "Write:\nage = 10\nprint(age)"
+      },
+      {
+        type: "theory",
+        title: "Changing a Variable",
+        body: "A variable can change. If you give it a new value, Python remembers the latest value.",
+        code: "score = 5\nprint(score)\n\nscore = 10\nprint(score)"
+      },
+      {
+        type: "theory",
+        title: "Input from Users",
+        body: "In real Python, <code>input()</code> asks the user to type something. This lets programs talk with people. In this beginner app, we learn the idea first, then later we can add live input practice.",
+        code: "# Real Python example\nname = input(\"What is your name? \")\nprint(name)"
+      },
+      {
+        type: "theory",
+        title: "Operators and Operands",
+        body: "Operators are symbols that do work. Operands are the values the operator works on. In <code>3 + 2</code>, the plus sign is the operator, and 3 and 2 are operands.",
+        code: "print(3 + 2)  # addition\nprint(8 - 3)  # subtraction\nprint(4 * 2)  # multiplication\nprint(10 / 2) # division"
+      },
+      {
+        type: "quiz",
+        title: "Math Symbols",
+        question: "Which operator is used for multiplication in Python?",
+        options: ["x", "*", "multiply"],
+        answerIndex: 1,
+        hint: "Python uses the star symbol for multiplication."
+      },
+      {
+        type: "code",
+        title: "Math with Variables",
+        question: "Create coins with value 5, add 2 to coins, then print coins.",
+        starterCode: "# Start with 5 coins\n# Add 2 more coins\n# Print the final number\n",
+        expectedVars: { coins: 7 },
+        expectedOutput: ["7"],
+        hint: "Write:\ncoins = 5\ncoins = coins + 2\nprint(coins)"
+      },
+      {
+        type: "project",
+        title: "Mini Project: Game Character Creator",
+        question: "Create a game character using variables. Store a name, health, and coins. Then print all three values.",
+        starterCode: "# Game Character Creator\n# Create name, health, and coins variables\n",
+        expectedVars: { health: 100, coins: 50 },
+        expectedOutputCount: 3,
+        requiredWords: [],
+        hint: "Example:\nname = \"Super David\"\nhealth = 100\ncoins = 50\nprint(name)\nprint(health)\nprint(coins)"
+      },
+      {
+        type: "review",
+        title: "Module 2 Review Challenge"
       }
     ]
   },
@@ -97,25 +189,22 @@ const MODULES = [
     tag: "Module 3",
     icon: "🚦",
     description: "Make decisions in code using if, else, and comparisons.",
-    xpValue: 50,
+    xpValue: 60,
+    badge: "Decision Maker",
     steps: [
       {
         type: "theory",
         title: "Checking Choices",
-        body: "We use <code>if</code> statements to check conditions and make decisions! For example, if a player's score is greater than 50, print 'Winner!'. In Python, you must indent (add 4 spaces) to show which lines of code run inside the decision block.",
+        body: "We use <code>if</code> statements to check conditions and make decisions. If a condition is true, Python runs the indented code under it.",
         code: "score = 80\nif score > 50:\n    print(\"Winner!\")\nelse:\n    print(\"Try again!\")"
       },
       {
         type: "quiz",
         title: "Understanding Indentation",
-        question: "How does Python identify which lines of code run inside an 'if' block?",
-        options: [
-          "By looking at curly brackets {}",
-          "By adding 4 spaces of indentation",
-          "By writing 'END' at the end of the block"
-        ],
+        question: "How does Python identify which lines of code run inside an if block?",
+        options: ["By looking at curly brackets {}", "By adding 4 spaces of indentation", "By writing END at the end"],
         answerIndex: 1,
-        hint: "Python uses spacing (indentation) to define blocks of code."
+        hint: "Python uses spacing/indentation to define blocks of code."
       },
       {
         type: "blank",
@@ -123,15 +212,27 @@ const MODULES = [
         question: "Fill in the missing statement to check if temperature is cold.",
         codeTemplate: "temp = 10\n[blank] temp < 15:\n    print(\"Brrr!\")",
         answer: "if",
-        hint: "We use 'if' followed by a condition to start a decision check."
+        hint: "We use if followed by a condition to start a decision check."
       },
       {
         type: "code",
         title: "Decision Challenge",
         question: "Finish the code to print 'Unlocked' if password is equal to 'secret'.",
-        starterCode: "password = \"secret\"\n# Write your if block below (don't forget the colon and indentation!)\n",
+        starterCode: "password = \"secret\"\n# Write your if block below\n",
         expectedOutput: ["Unlocked"],
         hint: "Write:\nif password == \"secret\":\n    print(\"Unlocked\")"
+      },
+      {
+        type: "project",
+        title: "Mini Project: Movie Ticket Checker",
+        question: "Create an age variable. If age is 10 or more, print 'Allowed'. Otherwise, print 'Ask a parent'.",
+        starterCode: "# Movie Ticket Checker\nage = 12\n",
+        expectedOutput: ["Allowed"],
+        hint: "Use if age >= 10: and remember to indent print()."
+      },
+      {
+        type: "review",
+        title: "Module 3 Review Challenge"
       }
     ]
   },
@@ -141,25 +242,22 @@ const MODULES = [
     tag: "Module 4",
     icon: "🔁",
     description: "Automate code repetition using for loops and ranges.",
-    xpValue: 60,
+    xpValue: 70,
+    badge: "Loop Champion",
     steps: [
       {
         type: "theory",
         title: "Introducing Loops",
-        body: "Loops tell Python to do something multiple times. Instead of typing print 3 times, we write a loop: <code>for i in range(3):</code>. This repeats the indented code inside it 3 times!",
-        code: "# Repeat print 3 times\nfor i in range(3):\n    print(\"Happy Coding!\")"
+        body: "Loops tell Python to do something multiple times. Instead of typing the same command again and again, we put it inside a loop.",
+        code: "for i in range(3):\n    print(\"Happy Coding!\")"
       },
       {
         type: "quiz",
         title: "Loop Iterations",
-        question: "How many times will a loop starting with 'for i in range(6):' run?",
-        options: [
-          "6 times",
-          "5 times",
-          "0 times"
-        ],
+        question: "How many times will a loop starting with for i in range(6): run?",
+        options: ["6 times", "5 times", "0 times"],
         answerIndex: 0,
-        hint: "range(N) creates a list of numbers from 0 to N-1, repeating N times."
+        hint: "range(N) repeats N times."
       },
       {
         type: "blank",
@@ -167,23 +265,34 @@ const MODULES = [
         question: "Fill in the missing loop keyword.",
         codeTemplate: "[blank] i in range(3):\n    print(\"Repetitions!\")",
         answer: "for",
-        hint: "A standard loop statement in Python begins with 'for'."
+        hint: "A standard loop statement in Python begins with for."
       },
       {
         type: "code",
         title: "Loop Master",
-        question: "Use a 'for' loop to print 'Awesome' 4 times.",
+        question: "Use a for loop to print 'Awesome' 4 times.",
         starterCode: "# Use a loop to print 'Awesome' 4 times\n",
         expectedOutput: ["Awesome", "Awesome", "Awesome", "Awesome"],
         hint: "Write:\nfor i in range(4):\n    print(\"Awesome\")"
+      },
+      {
+        type: "project",
+        title: "Mini Project: Birthday Countdown",
+        question: "Use a loop to print 'Happy Birthday!' 5 times.",
+        starterCode: "# Birthday Countdown\n",
+        expectedOutput: ["Happy Birthday!", "Happy Birthday!", "Happy Birthday!", "Happy Birthday!", "Happy Birthday!"],
+        hint: "Use for i in range(5): then indent print(\"Happy Birthday!\")."
+      },
+      {
+        type: "review",
+        title: "Module 4 Review Challenge"
       }
     ]
   }
 ];
 
-
-// Review Question Bank: each module has more than 10 questions.
-// The app randomly selects 10 at the start of each module attempt.
+// Review Question Bank: 20 questions per module.
+// The app randomly selects 10 review questions each time a module is started.
 const REVIEW_QUESTION_BANK = {
   1: [
     { type: "mcq", question: "Which Python command displays a message on the screen?", options: ["show()", "print()", "say()"], answerIndex: 1 },
@@ -194,10 +303,18 @@ const REVIEW_QUESTION_BANK = {
     { type: "mcq", question: "Which line is a comment in Python?", options: ["# This is a note", "// This is a note", "comment This is a note"], answerIndex: 0 },
     { type: "mcq", question: "What does Python use to run commands?", options: ["Code", "Paint", "Music"], answerIndex: 0 },
     { type: "mcq", question: "Which one is text?", options: ["100", "\"100\"", "print"], answerIndex: 1 },
+    { type: "mcq", question: "What should go inside print() when printing words?", options: ["Quotation marks", "A padlock", "A picture"], answerIndex: 0 },
+    { type: "mcq", question: "What does print(5) display?", options: ["5", "print", "Nothing"], answerIndex: 0 },
+    { type: "mcq", question: "Which code prints two lines?", options: ["print(\"A\")\nprint(\"B\")", "print A B", "two print"], answerIndex: 0 },
+    { type: "mcq", question: "Why do programmers use comments?", options: ["To write notes", "To delete Python", "To make the screen dark"], answerIndex: 0 },
     { type: "blank", question: "Fill in the command to display Hello.", codeTemplate: "[blank](\"Hello\")", answer: "print" },
     { type: "blank", question: "Fill in the missing text to display Welcome.", codeTemplate: "print([blank])", answer: "\"Welcome\"" },
     { type: "blank", question: "Complete the comment symbol.", codeTemplate: "[blank] This is a comment", answer: "#" },
-    { type: "blank", question: "Complete the command.", codeTemplate: "print[blank]\"Hi\")", answer: "(" }
+    { type: "blank", question: "Complete the command.", codeTemplate: "print[blank]\"Hi\")", answer: "(" },
+    { type: "blank", question: "Fill in the missing closing parenthesis.", codeTemplate: "print(\"Hi\"[blank]", answer: ")" },
+    { type: "blank", question: "Fill in the missing word to print your name.", codeTemplate: "[blank](\"David\")", answer: "print" },
+    { type: "blank", question: "Fill in the missing quote.", codeTemplate: "print([blank]Python\")", answer: "\"" },
+    { type: "blank", question: "Fill in the word shown by this code.", codeTemplate: "print(\"Robot\")  # Output: [blank]", answer: "Robot" }
   ],
   2: [
     { type: "mcq", question: "What is a variable?", options: ["A storage box for data", "A Python error", "A screen"], answerIndex: 0 },
@@ -208,69 +325,73 @@ const REVIEW_QUESTION_BANK = {
     { type: "mcq", question: "Which value is a string?", options: ["10", "\"Dog\"", "True"], answerIndex: 1 },
     { type: "mcq", question: "Can variables store numbers?", options: ["Yes", "No", "Only with print"], answerIndex: 0 },
     { type: "mcq", question: "Which code stores 500 in score?", options: ["score = 500", "500 = score", "score == 500"], answerIndex: 0 },
+    { type: "mcq", question: "What does input() do in real Python?", options: ["Asks the user to type something", "Deletes a variable", "Draws a box"], answerIndex: 0 },
+    { type: "mcq", question: "Which operator adds numbers?", options: ["+", "-", "*"], answerIndex: 0 },
+    { type: "mcq", question: "Which operator multiplies numbers?", options: ["x", "*", "plus"], answerIndex: 1 },
+    { type: "mcq", question: "In 3 + 2, what is +?", options: ["An operator", "A string", "A comment"], answerIndex: 0 },
+    { type: "mcq", question: "In 3 + 2, what are 3 and 2?", options: ["Operands", "Comments", "File names"], answerIndex: 0 },
     { type: "blank", question: "Fill in the variable name to print the score.", codeTemplate: "score = 50\nprint([blank])", answer: "score" },
     { type: "blank", question: "Fill in the missing assignment symbol.", codeTemplate: "name [blank] \"Esther\"", answer: "=" },
     { type: "blank", question: "Fill in the value stored in age.", codeTemplate: "age = [blank]", answer: "10" },
-    { type: "blank", question: "Fill in the variable name.", codeTemplate: "[blank] = \"Robot\"", answer: "toy" }
+    { type: "blank", question: "Fill in the variable name.", codeTemplate: "[blank] = \"Robot\"", answer: "toy" },
+    { type: "blank", question: "Fill in the operator to add 2.", codeTemplate: "coins = coins [blank] 2", answer: "+" },
+    { type: "blank", question: "Fill in the operator to multiply by 3.", codeTemplate: "points = points [blank] 3", answer: "*" },
+    { type: "blank", question: "Fill in the command that gets user text.", codeTemplate: "name = [blank](\"What is your name? \")", answer: "input" }
   ],
   3: [
     { type: "mcq", question: "Which keyword starts a decision in Python?", options: ["if", "when", "choose"], answerIndex: 0 },
     { type: "mcq", question: "Which keyword runs when the if condition is false?", options: ["else", "other", "finish"], answerIndex: 0 },
     { type: "mcq", question: "Which operator checks equality?", options: ["=", "==", "=>"], answerIndex: 1 },
     { type: "mcq", question: "What does > mean?", options: ["Less than", "Greater than", "Equal to"], answerIndex: 1 },
-    { type: "mcq", question: "Why is indentation important?", options: ["It shows code blocks", "It changes colors", "It saves files"], answerIndex: 0 },
-    { type: "mcq", question: "Which line is correct?", options: ["if score > 50:", "if score > 50", "if score > 50 then"], answerIndex: 0 },
-    { type: "mcq", question: "What does <= mean?", options: ["Less than or equal to", "Greater than", "Not equal"], answerIndex: 0 },
-    { type: "mcq", question: "What is the opposite of true in an if check?", options: ["False", "Print", "Range"], answerIndex: 0 },
+    { type: "mcq", question: "What does < mean?", options: ["Less than", "Greater than", "Not equal"], answerIndex: 0 },
+    { type: "mcq", question: "What does >= mean?", options: ["Greater than or equal to", "Less than", "Assignment"], answerIndex: 0 },
+    { type: "mcq", question: "Why is indentation important?", options: ["It shows which lines belong inside a block", "It changes the computer color", "It deletes spaces"], answerIndex: 0 },
+    { type: "mcq", question: "What should come at the end of an if line?", options: ["Colon :", "Question mark ?", "Comma ,"], answerIndex: 0 },
+    { type: "mcq", question: "If score = 80 and condition is score > 50, is it true?", options: ["Yes", "No", "Only on Monday"], answerIndex: 0 },
+    { type: "mcq", question: "Which code checks a password?", options: ["if password == \"secret\":", "password if secret", "check password"], answerIndex: 0 },
     { type: "blank", question: "Fill in the keyword.", codeTemplate: "[blank] age > 10:\n    print(\"Older\")", answer: "if" },
-    { type: "blank", question: "Fill in the missing equality operator.", codeTemplate: "password [blank] \"secret\"", answer: "==" },
-    { type: "blank", question: "Fill in the else keyword.", codeTemplate: "if score > 50:\n    print(\"Win\")\n[blank]:\n    print(\"Try again\")", answer: "else" },
-    { type: "blank", question: "Fill in the missing colon.", codeTemplate: "if temp < 15[blank]\n    print(\"Cold\")", answer: ":" }
+    { type: "blank", question: "Fill in the equality operator.", codeTemplate: "password [blank] \"secret\"", answer: "==" },
+    { type: "blank", question: "Fill in the else keyword.", codeTemplate: "if score > 50:\n    print(\"Win\")\n[blank]:\n    print(\"Try\")", answer: "else" },
+    { type: "blank", question: "Fill in the greater than sign.", codeTemplate: "score [blank] 50", answer: ">" },
+    { type: "blank", question: "Fill in the colon.", codeTemplate: "if age >= 10[blank]\n    print(\"Allowed\")", answer: ":" },
+    { type: "mcq", question: "Which line is correctly indented inside if?", options: ["    print(\"Yes\")", "print(\"Yes\")", "if print"], answerIndex: 0 },
+    { type: "mcq", question: "What happens when an if condition is false and there is no else?", options: ["Python skips the indented if block", "Python always prints", "Python shuts down"], answerIndex: 0 },
+    { type: "blank", question: "Fill in the operator for age 10 or older.", codeTemplate: "age [blank] 10", answer: ">=" },
+    { type: "mcq", question: "Which value makes age >= 10 true?", options: ["12", "8", "5"], answerIndex: 0 },
+    { type: "blank", question: "Fill in the print output.", codeTemplate: "score = 80\nif score > 50:\n    print(\"Winner\")\n# Output: [blank]", answer: "Winner" }
   ],
   4: [
-    { type: "mcq", question: "Which keyword starts a for loop?", options: ["for", "repeat", "loop"], answerIndex: 0 },
-    { type: "mcq", question: "How many times does range(3) repeat?", options: ["2", "3", "4"], answerIndex: 1 },
-    { type: "mcq", question: "What does a loop help you do?", options: ["Repeat code", "Delete code", "Change font"], answerIndex: 0 },
-    { type: "mcq", question: "Which line is correct?", options: ["for i in range(4):", "for range i 4", "repeat i in 4"], answerIndex: 0 },
-    { type: "mcq", question: "What numbers does range(4) create?", options: ["0, 1, 2, 3", "1, 2, 3, 4", "4 only"], answerIndex: 0 },
-    { type: "mcq", question: "What must be indented inside a loop?", options: ["The repeated code", "The title", "The browser"], answerIndex: 0 },
-    { type: "mcq", question: "How many times does range(1) repeat?", options: ["0", "1", "2"], answerIndex: 1 },
-    { type: "mcq", question: "Which command can be repeated inside a loop?", options: ["print()", "Only numbers", "None"], answerIndex: 0 },
+    { type: "mcq", question: "Which keyword starts a for loop?", options: ["for", "loop", "repeat"], answerIndex: 0 },
+    { type: "mcq", question: "How many times does range(3) repeat?", options: ["3", "4", "2"], answerIndex: 0 },
+    { type: "mcq", question: "What numbers does range(3) use?", options: ["0, 1, 2", "1, 2, 3", "3, 2, 1"], answerIndex: 0 },
+    { type: "mcq", question: "What symbol ends a for line?", options: ["Colon :", "Full stop .", "Slash /"], answerIndex: 0 },
+    { type: "mcq", question: "What must happen to code inside a loop?", options: ["It must be indented", "It must be red", "It must use quotes"], answerIndex: 0 },
+    { type: "mcq", question: "Why use loops?", options: ["To repeat code", "To delete files", "To turn off Python"], answerIndex: 0 },
+    { type: "mcq", question: "How many times does range(5) repeat?", options: ["5", "6", "4"], answerIndex: 0 },
+    { type: "mcq", question: "Which code repeats Hello 2 times?", options: ["for i in range(2):\n    print(\"Hello\")", "repeat Hello", "print(\"Hello\") only once"], answerIndex: 0 },
+    { type: "mcq", question: "What is i in for i in range(3)?", options: ["A loop variable", "A picture", "A password"], answerIndex: 0 },
+    { type: "mcq", question: "Which line is inside the loop?", options: ["    print(\"Hi\")", "print(\"Hi\")", "range print"], answerIndex: 0 },
     { type: "blank", question: "Fill in the loop keyword.", codeTemplate: "[blank] i in range(3):\n    print(\"Hi\")", answer: "for" },
-    { type: "blank", question: "Fill in the range number to repeat 5 times.", codeTemplate: "for i in range([blank]):\n    print(\"Go\")", answer: "5" },
-    { type: "blank", question: "Fill in the missing colon.", codeTemplate: "for i in range(2)[blank]\n    print(\"Loop\")", answer: ":" },
-    { type: "blank", question: "Fill in the function name.", codeTemplate: "for i in [blank](4):\n    print(\"Again\")", answer: "range" }
+    { type: "blank", question: "Fill in the repeat number.", codeTemplate: "for i in range([blank]):\n    print(\"Hi\")", answer: "3" },
+    { type: "blank", question: "Fill in the colon.", codeTemplate: "for i in range(4)[blank]\n    print(\"Go\")", answer: ":" },
+    { type: "blank", question: "Fill in the output count.", codeTemplate: "for i in range(2):\n    print(\"Yes\")\n# Prints [blank] times", answer: "2" },
+    { type: "blank", question: "Fill in the missing function.", codeTemplate: "for i in range(5):\n    [blank](\"Loop\")", answer: "print" },
+    { type: "mcq", question: "What happens if we forget indentation after a for loop?", options: ["Python may show an error", "Python sings", "Nothing ever happens"], answerIndex: 0 },
+    { type: "mcq", question: "Which is best for printing Happy Birthday five times?", options: ["A loop", "Typing nothing", "A comment only"], answerIndex: 0 },
+    { type: "blank", question: "Fill in the loop variable.", codeTemplate: "for [blank] in range(3):\n    print(\"Hi\")", answer: "i" },
+    { type: "mcq", question: "A loop helps programmers write...", options: ["Less repeated code", "More mistakes only", "Only comments"], answerIndex: 0 },
+    { type: "blank", question: "Fill in the output word.", codeTemplate: "for i in range(1):\n    print(\"Awesome\")\n# Output: [blank]", answer: "Awesome" }
   ]
 };
 
 function shuffleArray(items) {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
+  return [...items].sort(() => Math.random() - 0.5);
 }
 
 function getRandomReviewQuestions(moduleId, count = 10) {
   const bank = REVIEW_QUESTION_BANK[moduleId] || [];
   return shuffleArray(bank).slice(0, Math.min(count, bank.length));
 }
-
-function addReviewStepsToModules() {
-  MODULES.forEach(mod => {
-    const alreadyHasReview = mod.steps.some(step => step.type === "review");
-    if (!alreadyHasReview) {
-      mod.steps.push({
-        type: "review",
-        title: "Final Review Challenge",
-        passMark: 7
-      });
-    }
-  });
-}
-
-addReviewStepsToModules();
 
 // 2. Audio Effects Synthesis
 let audioCtx = null;
@@ -462,8 +583,8 @@ let completedModuleIds = JSON.parse(localStorage.getItem("pyacademy_completed_mo
 let currentActiveModuleIndex = null;
 let currentStepIndex = null;
 let selectedQuizOption = null;
-let currentReviewQuestions = [];
-let reviewAnswers = {};
+let selectedReviewAnswers = {};
+let activeReviewQuestions = {};
 
 // DOM Cache
 const dashboardView = document.getElementById("dashboard-view");
@@ -590,8 +711,8 @@ navSandboxBtn.addEventListener('click', () => switchView('sandbox'));
 function startModule(modIndex) {
   currentActiveModuleIndex = modIndex;
   currentStepIndex = 0;
-  currentReviewQuestions = getRandomReviewQuestions(MODULES[modIndex].id, 10);
-  reviewAnswers = {};
+  selectedReviewAnswers = {};
+  activeReviewQuestions = {};
   
   dashboardView.classList.add('hidden');
   lessonView.classList.remove('hidden');
@@ -675,10 +796,15 @@ function renderStep() {
     const input = lessonCard.querySelector('.blank-input');
     if (input) input.focus();
   } 
-  else if (step.type === 'code') {
+  else if (step.type === 'code' || step.type === 'project') {
+    const projectIntro = step.type === 'project'
+      ? `<div class="project-badge">🏆 End-of-Module Mini Project</div>`
+      : '';
+
     lessonCard.innerHTML = `
       <h2>${step.title}</h2>
       <div class="lesson-body">
+        ${projectIntro}
         <p class="question-prompt">${step.question}</p>
         <div class="completion-editor-wrapper">
           <div class="completion-editor">
@@ -722,48 +848,54 @@ function renderStep() {
     updateLines();
   }
   else if (step.type === 'review') {
-    reviewAnswers = {};
+    const moduleId = activeModule.id;
+    if (!activeReviewQuestions[moduleId]) {
+      activeReviewQuestions[moduleId] = getRandomReviewQuestions(moduleId, 10);
+    }
+    const questions = activeReviewQuestions[moduleId];
+    selectedReviewAnswers = {};
 
+    lessonCard.className = `lesson-card glassmorphic animate-zoom review-card`;
     lessonCard.innerHTML = `
       <h2>${step.title}</h2>
-      <div class="lesson-body">
-        <p class="question-prompt">Answer 10 randomly selected questions. You need at least ${step.passMark}/10 to pass.</p>
-        <div class="review-questions-list">
-          ${currentReviewQuestions.map((q, qIndex) => `
-            <div class="review-question-card">
-              <p class="review-question-title">${qIndex + 1}. ${q.question}</p>
-              ${q.type === 'mcq' ? `
-                <div class="quiz-options-list">
-                  ${q.options.map((opt, i) => `
-                    <button class="review-option-btn" data-q="${qIndex}" data-index="${i}">${opt}</button>
-                  `).join('')}
-                </div>
-              ` : `
-                <div class="blank-code-container review-blank-code">
-                  ${highlightTemplateCode(q.codeTemplate)}
-                </div>
-              `}
-            </div>
-          `).join('')}
-        </div>
+      <div class="review-intro">
+        <span>🎯 Random 10-question challenge</span>
+        <span>Pass mark: 7/10</span>
+      </div>
+      <div class="lesson-body review-body">
+        ${questions.map((q, qIndex) => `
+          <div class="review-question-card">
+            <p class="question-prompt">${qIndex + 1}. ${q.question}</p>
+            ${q.type === 'mcq' ? `
+              <div class="quiz-options-list">
+                ${q.options.map((opt, i) => `
+                  <button class="review-option-btn" data-q="${qIndex}" data-index="${i}">${opt}</button>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="blank-code-container review-blank">
+                ${highlightTemplateCode(q.codeTemplate)}
+              </div>
+            `}
+          </div>
+        `).join('')}
       </div>
     `;
 
     checkBtn.classList.remove('hidden');
     continueBtn.classList.add('hidden');
 
-    lessonCard.querySelectorAll(".review-option-btn").forEach(btn => {
+    document.querySelectorAll(".review-option-btn").forEach(btn => {
       btn.addEventListener('click', () => {
         playSound('click');
-        const questionIndex = btn.getAttribute("data-q");
-        lessonCard.querySelectorAll(`.review-option-btn[data-q="${questionIndex}"]`).forEach(b => b.classList.remove('selected'));
+        const q = btn.getAttribute("data-q");
+        document.querySelectorAll(`.review-option-btn[data-q="${q}"]`).forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
-        reviewAnswers[questionIndex] = parseInt(btn.getAttribute("data-index"), 10);
+        selectedReviewAnswers[q] = parseInt(btn.getAttribute("data-index"), 10);
       });
     });
   }
 }
-
 // 8. Python syntax highlighter helper for strings
 function highlightCode(code) {
   let escaped = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -825,24 +957,80 @@ checkBtn.addEventListener('click', () => {
     const val = input ? input.value.trim() : "";
     isCorrect = (val.toLowerCase() === step.answer.toLowerCase());
   } 
+  else if (step.type === 'code' || step.type === 'project') {
+    const textarea = document.getElementById("completion-textarea");
+    const userCode = textarea ? textarea.value : "";
+    const result = evaluatePython(userCode);
+    
+    if (result.success) {
+      isCorrect = true;
+      
+      if (step.expectedOutput) {
+        if (result.outputs.length !== step.expectedOutput.length) {
+          isCorrect = false;
+          customHint = `Expected code to print exactly ${step.expectedOutput.length} line(s). Your output: ${result.outputs.join(', ') || 'nothing'}`;
+        } else {
+          for (let i = 0; i < step.expectedOutput.length; i++) {
+            if (result.outputs[i] !== step.expectedOutput[i]) {
+              isCorrect = false;
+              customHint = `Line ${i+1} output should be '${step.expectedOutput[i]}'. You printed '${result.outputs[i] || 'nothing'}`;
+            }
+          }
+        }
+      }
+
+      if (isCorrect && step.expectedOutputCount) {
+        if (result.outputs.length !== step.expectedOutputCount) {
+          isCorrect = false;
+          customHint = `Your project should print exactly ${step.expectedOutputCount} line(s). You printed ${result.outputs.length}.`;
+        }
+      }
+      
+      if (isCorrect && step.expectedVars) {
+        for (const key in step.expectedVars) {
+          if (result.vars[key] !== step.expectedVars[key]) {
+            isCorrect = false;
+            customHint = `Expected variable '${key}' to equal ${step.expectedVars[key]}. Current: ${result.vars[key] || 'undefined'}`;
+          }
+        }
+      }
+
+      if (isCorrect && step.requiredWords && step.requiredWords.length > 0) {
+        const combinedOutput = result.outputs.join(' ').toLowerCase();
+        for (const word of step.requiredWords) {
+          if (!combinedOutput.includes(word.toLowerCase())) {
+            isCorrect = false;
+            customHint = `Your project output should include the word '${word}'.`;
+            break;
+          }
+        }
+      }
+    } else {
+      isCorrect = false;
+      customHint = `Code Error: ${result.error}`;
+    }
+  }
   else if (step.type === 'review') {
+    const moduleId = activeModule.id;
+    const questions = activeReviewQuestions[moduleId] || [];
     let score = 0;
     let unanswered = 0;
 
-    currentReviewQuestions.forEach((question, questionIndex) => {
-      if (question.type === 'mcq') {
-        const selectedAnswer = reviewAnswers[questionIndex];
-        if (selectedAnswer === undefined) {
+    questions.forEach((q, qIndex) => {
+      if (q.type === 'mcq') {
+        const selected = selectedReviewAnswers[qIndex];
+        if (selected === undefined) {
           unanswered++;
-        } else if (selectedAnswer === question.answerIndex) {
+        } else if (selected === q.answerIndex) {
           score++;
         }
-      } else if (question.type === 'blank') {
-        const input = lessonCard.querySelectorAll(".review-blank-code .blank-input")[questionIndex - currentReviewQuestions.slice(0, questionIndex).filter(q => q.type === 'mcq').length];
-        const userAnswer = input ? input.value.trim() : "";
-        if (!userAnswer) {
+      } else if (q.type === 'blank') {
+        const card = lessonCard.querySelectorAll('.review-question-card')[qIndex];
+        const input = card ? card.querySelector('.blank-input') : null;
+        const val = input ? input.value.trim() : "";
+        if (!val) {
           unanswered++;
-        } else if (userAnswer.toLowerCase() === question.answer.toLowerCase()) {
+        } else if (val.toLowerCase() === q.answer.toLowerCase()) {
           score++;
         }
       }
@@ -854,50 +1042,12 @@ checkBtn.addEventListener('click', () => {
       return;
     }
 
-    isCorrect = score >= step.passMark;
-    customHint = `You scored ${score}/10. You need ${step.passMark}/10 to pass. Review the lesson and try again.`;
-
+    isCorrect = score >= 7;
     if (isCorrect) {
-      feedbackSuccessInfo.querySelector("p").textContent = `Great work! You scored ${score}/10 and passed the review.`;
-    }
-  }
-  else if (step.type === 'code') {
-    const textarea = document.getElementById("completion-textarea");
-    const userCode = textarea ? textarea.value : "";
-    
-    // Evaluate Python code
-    const result = evaluatePython(userCode);
-    
-    if (result.success) {
-      isCorrect = true;
-      
-      // 1. Verify expected output match
-      if (step.expectedOutput) {
-        if (result.outputs.length !== step.expectedOutput.length) {
-          isCorrect = false;
-          customHint = `Expected code to print exactly ${step.expectedOutput.length} line(s). Your output: ${result.outputs.join(', ') || 'nothing'}`;
-        } else {
-          for (let i = 0; i < step.expectedOutput.length; i++) {
-            if (result.outputs[i] !== step.expectedOutput[i]) {
-              isCorrect = false;
-              customHint = `Line ${i+1} output should be '${step.expectedOutput[i]}'. You printed '${result.outputs[i]}'`;
-            }
-          }
-        }
-      }
-      
-      // 2. Verify variables values match
-      if (isCorrect && step.expectedVars) {
-        for (const key in step.expectedVars) {
-          if (result.vars[key] !== step.expectedVars[key]) {
-            isCorrect = false;
-            customHint = `Expected variable '${key}' to equal ${step.expectedVars[key]}. Current: ${result.vars[key] || 'undefined'}`;
-          }
-        }
-      }
+      customHint = `Great work! You scored ${score}/10.`;
     } else {
-      isCorrect = false;
-      customHint = `Code Error: ${result.error}`;
+      customHint = `You scored ${score}/10. You need at least 7/10 to complete this module. Review the lesson and try again.`;
+      activeReviewQuestions[moduleId] = getRandomReviewQuestions(moduleId, 10);
     }
   }
   
