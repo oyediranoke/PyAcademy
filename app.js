@@ -577,8 +577,115 @@ function evaluatePython(pyCode) {
 }
 
 // 4. Learning State Controller
-let totalXP = parseInt(localStorage.getItem("pyacademy_xp") || "0");
-let completedModuleIds = JSON.parse(localStorage.getItem("pyacademy_completed_modules") || "[]");
+// Version 1.2 foundation: each learner now has a separate local profile.
+// This keeps David, Esther, or any new student from sharing the same XP/progress.
+const PROFILE_STORAGE_KEY = "pyacademy_profiles";
+const ACTIVE_PROFILE_KEY = "pyacademy_active_profile_id";
+const DEFAULT_AVATARS = ["🧑‍🚀", "🧙", "🤖", "🐍", "🚀", "🦸", "🦄", "🐱"];
+
+let activeStudentProfile = null;
+let totalXP = 0;
+let completedModuleIds = [];
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function getProfiles() {
+  try {
+    return JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || "[]");
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveProfiles(profiles) {
+  localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profiles));
+}
+
+function createProfile(name, avatar) {
+  const profile = {
+    id: `student_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+    name: name.trim(),
+    avatar,
+    totalXP: 0,
+    completedModuleIds: [],
+    badges: [],
+    achievements: [],
+    createdAt: new Date().toISOString(),
+    lastActiveAt: new Date().toISOString()
+  };
+
+  const profiles = getProfiles();
+  profiles.push(profile);
+  saveProfiles(profiles);
+  return profile;
+}
+
+function setActiveProfile(profile) {
+  activeStudentProfile = profile;
+  totalXP = profile.totalXP || 0;
+  completedModuleIds = profile.completedModuleIds || [];
+  localStorage.setItem(ACTIVE_PROFILE_KEY, profile.id);
+
+  // Keep old keys updated as a fallback for earlier app versions.
+  localStorage.setItem("pyacademy_xp", totalXP.toString());
+  localStorage.setItem("pyacademy_completed_modules", JSON.stringify(completedModuleIds));
+
+  updateProfileUI();
+}
+
+function saveActiveProfile() {
+  if (!activeStudentProfile) return;
+
+  const profiles = getProfiles();
+  const index = profiles.findIndex(p => p.id === activeStudentProfile.id);
+
+  activeStudentProfile.totalXP = totalXP;
+  activeStudentProfile.completedModuleIds = completedModuleIds;
+  activeStudentProfile.lastActiveAt = new Date().toISOString();
+
+  if (index >= 0) {
+    profiles[index] = activeStudentProfile;
+  } else {
+    profiles.push(activeStudentProfile);
+  }
+
+  saveProfiles(profiles);
+  localStorage.setItem("pyacademy_xp", totalXP.toString());
+  localStorage.setItem("pyacademy_completed_modules", JSON.stringify(completedModuleIds));
+}
+
+function unlockBadge(badgeName) {
+  if (!activeStudentProfile || !badgeName) return false;
+
+  activeStudentProfile.badges = activeStudentProfile.badges || [];
+  activeStudentProfile.achievements = activeStudentProfile.achievements || [];
+
+  if (!activeStudentProfile.badges.includes(badgeName)) {
+    activeStudentProfile.badges.push(badgeName);
+    activeStudentProfile.achievements.push({
+      title: badgeName,
+      type: "badge",
+      unlockedAt: new Date().toISOString()
+    });
+    saveActiveProfile();
+    return true;
+  }
+
+  return false;
+}
+
+function loadLastActiveProfile() {
+  const profiles = getProfiles();
+  const activeId = localStorage.getItem(ACTIVE_PROFILE_KEY);
+  return profiles.find(p => p.id === activeId) || null;
+}
 
 let currentActiveModuleIndex = null;
 let currentStepIndex = null;
@@ -626,11 +733,190 @@ const sandboxClearBtn = document.getElementById("sandbox-clear-btn");
 const sandboxClearConsoleBtn = document.getElementById("sandbox-clear-console-btn");
 const sandboxConsole = document.getElementById("sandbox-console");
 
+function createProfileHeaderControls() {
+  if (document.getElementById("student-profile-pill")) return;
+
+  const headerActions = document.querySelector(".header-actions");
+  if (!headerActions) return;
+
+  const profilePill = document.createElement("button");
+  profilePill.id = "student-profile-pill";
+  profilePill.className = "student-profile-pill";
+  profilePill.type = "button";
+  profilePill.title = "Switch student";
+  profilePill.addEventListener("click", () => {
+    playSound("click");
+    showProfileScreen();
+  });
+
+  headerActions.insertBefore(profilePill, headerActions.firstChild);
+}
+
+function updateProfileUI() {
+  createProfileHeaderControls();
+  totalXpLabel.textContent = `${totalXP} XP`;
+
+  const profilePill = document.getElementById("student-profile-pill");
+  if (profilePill) {
+    if (activeStudentProfile) {
+      profilePill.innerHTML = `
+        <span class="student-avatar-small">${activeStudentProfile.avatar}</span>
+        <span>${escapeHtml(activeStudentProfile.name)}</span>
+      `;
+      profilePill.classList.remove("hidden");
+    } else {
+      profilePill.classList.add("hidden");
+    }
+  }
+}
+
+function getLevelFromXP(xp) {
+  if (xp >= 250) return "Level 4: Python Explorer";
+  if (xp >= 150) return "Level 3: Code Builder";
+  if (xp >= 60) return "Level 2: Rising Coder";
+  return "Level 1: New Coder";
+}
+
+function renderWelcomeBanner() {
+  const banner = document.querySelector(".welcome-banner");
+  if (!banner || !activeStudentProfile) return;
+
+  const badges = activeStudentProfile.badges || [];
+  banner.innerHTML = `
+    <div class="student-welcome-row">
+      <div class="student-welcome-main">
+        <div class="student-avatar-large">${activeStudentProfile.avatar}</div>
+        <div>
+          <h2>Welcome back, ${escapeHtml(activeStudentProfile.name)}! 🚀</h2>
+          <p>${getLevelFromXP(totalXP)} • ${totalXP} XP • ${completedModuleIds.length}/${MODULES.length} modules completed</p>
+        </div>
+      </div>
+      <button class="switch-student-btn" id="switch-student-btn">Switch Student</button>
+    </div>
+    <div class="badge-shelf">
+      ${badges.length > 0
+        ? badges.map(b => `<span class="earned-badge">🏅 ${escapeHtml(b)}</span>`).join("")
+        : `<span class="empty-badge-note">Complete a module to earn your first badge.</span>`
+      }
+    </div>
+  `;
+
+  const switchBtn = document.getElementById("switch-student-btn");
+  if (switchBtn) {
+    switchBtn.addEventListener("click", () => {
+      playSound("click");
+      showProfileScreen();
+    });
+  }
+}
+
+function showProfileScreen() {
+  let overlay = document.getElementById("profile-overlay");
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.id = "profile-overlay";
+    overlay.className = "profile-overlay";
+    document.body.appendChild(overlay);
+  }
+
+  const profiles = getProfiles();
+  const avatarButtons = DEFAULT_AVATARS.map((avatar, index) => `
+    <button type="button" class="avatar-choice ${index === 0 ? 'selected' : ''}" data-avatar="${avatar}">${avatar}</button>
+  `).join("");
+
+  overlay.innerHTML = `
+    <div class="profile-card glassmorphic animate-zoom">
+      <div class="profile-title-icon">🐍</div>
+      <h2>Welcome to PyAcademy</h2>
+      <p class="profile-subtitle">Who is learning today?</p>
+
+      ${profiles.length > 0 ? `
+        <div class="profile-list">
+          ${profiles.map(profile => `
+            <button type="button" class="existing-profile-btn" data-id="${profile.id}">
+              <span class="profile-avatar">${profile.avatar}</span>
+              <span>
+                <strong>${escapeHtml(profile.name)}</strong>
+                <small>${profile.totalXP || 0} XP • ${(profile.completedModuleIds || []).length} modules</small>
+              </span>
+            </button>
+          `).join("")}
+        </div>
+      ` : ""}
+
+      <div class="new-profile-panel">
+        <h3>Create a new student</h3>
+        <input id="student-name-input" class="student-name-input" type="text" placeholder="Enter your name" maxlength="24">
+        <div class="avatar-choice-list">${avatarButtons}</div>
+        <button id="create-profile-btn" class="action-btn btn-primary full-width">Start Learning ➔</button>
+      </div>
+    </div>
+  `;
+
+  overlay.classList.remove("hidden");
+
+  let chosenAvatar = DEFAULT_AVATARS[0];
+
+  overlay.querySelectorAll(".avatar-choice").forEach(btn => {
+    btn.addEventListener("click", () => {
+      playSound("click");
+      overlay.querySelectorAll(".avatar-choice").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      chosenAvatar = btn.getAttribute("data-avatar");
+    });
+  });
+
+  overlay.querySelectorAll(".existing-profile-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      playSound("success");
+      const profile = getProfiles().find(p => p.id === btn.getAttribute("data-id"));
+      if (profile) {
+        setActiveProfile(profile);
+        overlay.classList.add("hidden");
+        switchView("learn");
+      }
+    });
+  });
+
+  const input = document.getElementById("student-name-input");
+  const createBtn = document.getElementById("create-profile-btn");
+
+  createBtn.addEventListener("click", () => {
+    const name = input.value.trim();
+    if (!name) {
+      playSound("error");
+      alert("Please enter your name first.");
+      input.focus();
+      return;
+    }
+
+    const profile = createProfile(name, chosenAvatar);
+    setActiveProfile(profile);
+    playSound("success");
+    overlay.classList.add("hidden");
+    switchView("learn");
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      createBtn.click();
+    }
+  });
+
+  input.focus();
+}
+
 // Initialize state UI
-totalXpLabel.textContent = `${totalXP} XP`;
+updateProfileUI();
 
 // 5. Dashboard Card Renderer
 function renderDashboard() {
+  if (!activeStudentProfile) {
+    showProfileScreen();
+    return;
+  }
+
+  renderWelcomeBanner();
   modulesList.innerHTML = '';
   
   MODULES.forEach((mod, idx) => {
@@ -649,6 +935,7 @@ function renderDashboard() {
         <span class="module-tag">${isCompleted ? '✓ Completed' : mod.tag}</span>
         <h3>${mod.title}</h3>
         <p>${mod.description}</p>
+        ${isCompleted && mod.badge ? `<span class="module-badge-chip">🏅 ${mod.badge}</span>` : ''}
       </div>
       
       <div class="module-progress-wrapper">
@@ -1102,22 +1389,27 @@ function completeModule() {
   
   const activeModule = MODULES[currentActiveModuleIndex];
   
-  // Award XP points
+  // Award XP points and badge to the active student profile.
   const alreadyCompleted = completedModuleIds.includes(activeModule.id);
   let earnedXp = 0;
+  let badgeUnlocked = false;
+
   if (!alreadyCompleted) {
     earnedXp = activeModule.xpValue;
     totalXP += earnedXp;
     completedModuleIds.push(activeModule.id);
-    
-    localStorage.setItem("pyacademy_xp", totalXP.toString());
-    localStorage.setItem("pyacademy_completed_modules", JSON.stringify(completedModuleIds));
+    badgeUnlocked = unlockBadge(activeModule.badge);
+    saveActiveProfile();
   }
   
-  // Update UI XP label
-  totalXpLabel.textContent = `${totalXP} XP`;
+  updateProfileUI();
   
-  congratsModuleName.textContent = activeModule.title;
+  congratsModuleName.innerHTML = `
+    ${escapeHtml(activeModule.title)}
+    <br>
+    <span class="victory-student-line">${activeStudentProfile ? `${activeStudentProfile.avatar} Great job, ${escapeHtml(activeStudentProfile.name)}!` : 'Great job!'}</span>
+    ${badgeUnlocked ? `<br><span class="victory-badge-line">🏅 ${escapeHtml(activeModule.badge)} badge unlocked!</span>` : ''}
+  `;
   xpEarnedNum.textContent = earnedXp > 0 ? `+${earnedXp}` : "Reviewed";
   congratsModal.classList.remove("hidden");
 }
@@ -1221,5 +1513,14 @@ document.getElementById("logo-trigger").addEventListener('click', () => {
 
 // Initialize dashboard on load
 window.addEventListener('DOMContentLoaded', () => {
-  renderDashboard();
+  createProfileHeaderControls();
+
+  const lastProfile = loadLastActiveProfile();
+  if (lastProfile) {
+    setActiveProfile(lastProfile);
+    renderDashboard();
+  } else {
+    updateProfileUI();
+    showProfileScreen();
+  }
 });
